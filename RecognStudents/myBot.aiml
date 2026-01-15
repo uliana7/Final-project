@@ -1,0 +1,373 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<aiml version="1.0.1">
+
+  <category>
+    <pattern>/START</pattern>
+    <template><srai>ПРИВЕТ</srai></template>
+  </category>
+
+  <category>
+    <pattern>ПРИВЕТ</pattern>
+    <template>
+      <condition name="user-name">
+        <li value="">
+          Привет! <think><set name="awaiting_name">true</set></think>Как тебя зовут?
+        </li>
+        <li>
+          Привет, <get name="user-name"/>! Чем займёмся: распознаем символ или поболтаем?
+        </li>
+      </condition>
+    </template>
+  </category>
+
+  <category><pattern>ПРИВЕТ *</pattern><template><srai>ПРИВЕТ</srai></template></category>
+  <category><pattern>ЗДРАВСТВУЙ</pattern><template><srai>ПРИВЕТ</srai></template></category>
+  <category><pattern>ЗДРАВСТВУЙ *</pattern><template><srai>ПРИВЕТ</srai></template></category>
+  <category><pattern>ЗДРАВСТВУЙТЕ</pattern><template><srai>ПРИВЕТ</srai></template></category>
+  <category><pattern>ДОБРЫЙ ДЕНЬ</pattern><template><srai>ПРИВЕТ</srai></template></category>
+  <category><pattern>ДОБРОЕ УТРО</pattern><template><srai>ПРИВЕТ</srai></template></category>
+  <category><pattern>ДОБРЫЙ ВЕЧЕР</pattern><template><srai>ПРИВЕТ</srai></template></category>
+  <category><pattern>ХАЙ</pattern><template><srai>ПРИВЕТ</srai></template></category>
+  <category><pattern>ХЭЙ</pattern><template><srai>ПРИВЕТ</srai></template></category>
+  <category><pattern>HELLO</pattern><template><srai>ПРИВЕТ</srai></template></category>
+  <category><pattern>HI</pattern><template><srai>ПРИВЕТ</srai></template></category>
+  <category><pattern>КУ</pattern><template><srai>ПРИВЕТ</srai></template></category>
+
+  <category>
+    <pattern>МЕНЯ ЗОВУТ *</pattern>
+    <template>
+      <think>
+        <set name="user-name"><star/></set>
+        <set name="awaiting_name">false</set>
+      </think>
+      Приятно познакомиться, <get name="user-name"/>! Напиши "помощь" или "какие символы", или просто отправь фото символа — я распознаю.
+    </template>
+  </category>
+
+  <category>
+    <pattern>МОЕ ИМЯ *</pattern>
+    <template><srai>МЕНЯ ЗОВУТ <star/></srai></template>
+  </category>
+
+  <category>
+    <pattern>*</pattern>
+    <that>*КАК ТЕБЯ ЗОВУТ*</that>
+    <template>
+      <think>
+        <set name="user-name"><star/></set>
+        <set name="awaiting_name">false</set>
+      </think>
+      Приятно познакомиться, <get name="user-name"/>! Можешь прислать фото символа — я распознаю.
+    </template>
+  </category>
+
+  <category>
+    <pattern>*</pattern>
+    <template>
+      <condition name="awaiting_name">
+        <li value="true">
+          <think>
+            <set name="user-name"><star/></set>
+            <set name="awaiting_name">false</set>
+          </think>
+          Приятно познакомиться, <get name="user-name"/>! Пришли фото символа — я распознаю.
+        </li>
+        <li>
+          <srai>FALLBACK</srai>
+        </li>
+      </condition>
+    </template>
+  </category>
+
+<category>
+  <pattern>КАК МЕНЯ ЗОВУТ</pattern>
+  <template>
+    <condition name="user-name">
+      <li>Тебя зовут <get name="user-name"/></li>
+      <li value="">Ты ещё не представился(</li>
+      <li value="unknown">Ты ещё не представился!</li>
+    </condition>
+  </template>
+</category>
+
+
+  <category><pattern>КАКОЕ МОЕ ИМЯ</pattern><template><srai>КАК МЕНЯ ЗОВУТ</srai></template></category>
+  <category><pattern>ТЫ ПОМНИШЬ МОЕ ИМЯ</pattern><template><srai>КАК МЕНЯ ЗОВУТ</srai></template></category>
+  <category><pattern>ТЫ ПОМНИШЬ КАК МЕНЯ ЗОВУТ</pattern><template><srai>КАК МЕНЯ ЗОВУТ</srai></template></category>
+
+  <category>
+    <pattern>ПОМОЩЬ</pattern>
+    <template>
+      <condition name="user-name">
+        <li value="">
+          Я умею распознавать по фото символы ухода за одеждой и отвечать на вопросы про них!
+        </li>
+      </condition>
+      Напиши: "какие символы" — покажу список.
+      Или просто отправь фото символа.
+    </template>
+  </category>
+
+  <category><pattern>HELP</pattern><template><srai>ПОМОЩЬ</srai></template></category>
+  <category><pattern>МЕНЮ</pattern><template><srai>ПОМОЩЬ</srai></template></category>
+  <category><pattern>КОМАНДЫ</pattern><template><srai>ПОМОЩЬ</srai></template></category>
+  <category><pattern>ЧТО ТЫ УМЕЕШЬ</pattern><template><srai>ПОМОЩЬ</srai></template></category>
+  <category><pattern>ЧТО ТЫ МОЖЕШЬ *</pattern><template><srai>ПОМОЩЬ</srai></template></category>
+
+  <category>
+    <pattern>КАКИЕ СИМВОЛЫ</pattern>
+    <template>
+      <condition name="user-name">
+        <li>
+          <get name="user-name"/>, я распознаю 6 вариантов:
+          1) "Не стирать"
+          2) "Стирка"
+          3) "Сушка"
+          4) "Сушка запрещена"
+          5) "Отбеливание"
+          6) "Отбеливание запрещено"
+          Можешь спросить: "что значит не стирать" или просто прислать фото
+        </li>
+        <li value="">
+          Я распознаю 6 вариантов:
+          1) "Не стирать"
+          2) "Стирка"
+          3) "Сушка"
+          4) "Сушка запрещена"
+          5) "Отбеливание"
+          6) "Отбеливание запрещено"
+          Можешь спросить: "что значит не стирать" или просто прислать фото
+        </li>
+      </condition>
+    </template>
+  </category>
+
+  <category><pattern>КАКИЕ * СИМВОЛЫ *</pattern><template><srai>КАКИЕ СИМВОЛЫ</srai></template></category>
+  <category><pattern>КАКИЕ ОБРАЗЫ</pattern><template><srai>КАКИЕ СИМВОЛЫ</srai></template></category>
+  <category><pattern>КАКИЕ ОБРАЗЫ *</pattern><template><srai>КАКИЕ СИМВОЛЫ</srai></template></category>
+  <category><pattern>ЧТО ТЫ РАСПОЗНАЕШЬ</pattern><template><srai>КАКИЕ СИМВОЛЫ</srai></template></category>
+  <category><pattern>ЧТО ТЫ РАСПОЗНАЕШЬ *</pattern><template><srai>КАКИЕ СИМВОЛЫ</srai></template></category>
+
+  <category>
+    <pattern>НЕ СТИРАТЬ</pattern>
+    <template>
+      <think><set name="last_object">NOWASH</set></think>
+      "Не стирать" означает, что изделие нельзя стирать в воде: ни вручную, ни в машине.
+      Обычно рекомендуют химчистку или очень аккуратную альтернативу (по ярлыку).
+      Хочешь — расскажу подробнее.
+    </template>
+  </category>
+
+  <category><pattern>СТИРКА ЗАПРЕЩЕНА</pattern><template><srai>НЕ СТИРАТЬ</srai></template></category>
+  <category><pattern>ЗАПРЕЩЕНО СТИРАТЬ</pattern><template><srai>НЕ СТИРАТЬ</srai></template></category>
+  <category><pattern>ЧТО ЗНАЧИТ НЕ СТИРАТЬ</pattern><template><srai>НЕ СТИРАТЬ</srai></template></category>
+  <category><pattern>ОБЪЯСНИ НЕ СТИРАТЬ</pattern><template><srai>НЕ СТИРАТЬ</srai></template></category>
+  <category><pattern>РАССКАЖИ ПРО НЕ СТИРАТЬ *</pattern><template><srai>НЕ СТИРАТЬ</srai></template></category>
+
+  <category>
+    <pattern>СТИРКА</pattern>
+    <template>
+      <think><set name="last_object">WASH</set></think>
+      "Стирка" означает, что изделие можно стирать. Температура и режим обычно уточняются на ярлыке (цифрами/точками/линиями).
+      Хочешь — расскажу подробнее.
+    </template>
+  </category>
+
+  <category><pattern>СТИРАТЬ МОЖНО</pattern><template><srai>СТИРКА</srai></template></category>
+  <category><pattern>СТИРКА РАЗРЕШЕНА</pattern><template><srai>СТИРКА</srai></template></category>
+  <category><pattern>ЧТО ЗНАЧИТ СТИРКА</pattern><template><srai>СТИРКА</srai></template></category>
+  <category><pattern>РАССКАЖИ О СТИРКЕ</pattern><template><srai>СТИРКА</srai></template></category>
+  <category><pattern>РАССКАЖИ ПРО СТИРКУ *</pattern><template><srai>СТИРКА</srai></template></category>
+
+  <category>
+    <pattern>СУШКА</pattern>
+    <template>
+      <think><set name="last_object">DRY</set></think>
+      "Сушка" означает, что сушить можно. Способ (в машине/на верёвке/горизонтально) обычно уточняют внутри значка или рядом.
+      Хочешь — расскажу подробнее.
+    </template>
+  </category>
+
+  <category><pattern>СУШИТЬ МОЖНО</pattern><template><srai>СУШКА</srai></template></category>
+  <category><pattern>СУШКА РАЗРЕШЕНА</pattern><template><srai>СУШКА</srai></template></category>
+  <category><pattern>ЧТО ЗНАЧИТ СУШКА</pattern><template><srai>СУШКА</srai></template></category>
+  <category><pattern>РАССКАЖИ ПРО СУШКУ *</pattern><template><srai>СУШКА</srai></template></category>
+
+  <category>
+    <pattern>СУШКА ЗАПРЕЩЕНА</pattern>
+    <template>
+      <think><set name="last_object">NODRY</set></think>
+      "Сушка запрещена" означает, что изделие нельзя сушить указанным способом (часто — в барабанной сушке).
+      Лучше сушить естественно, если ярлык это допускает.
+      Хочешь — расскажу подробнее.
+    </template>
+  </category>
+
+  <category><pattern>ЗАПРЕЩЕНО СУШИТЬ</pattern><template><srai>СУШКА ЗАПРЕЩЕНА</srai></template></category>
+  <category><pattern>НЕ СУШИТЬ</pattern><template><srai>СУШКА ЗАПРЕЩЕНА</srai></template></category>
+  <category><pattern>ЧТО ЗНАЧИТ СУШКА ЗАПРЕЩЕНА</pattern><template><srai>СУШКА ЗАПРЕЩЕНА</srai></template></category>
+  <category><pattern>РАССКАЖИ ПРО СУШКУ ЗАПРЕЩЕНА *</pattern><template><srai>СУШКА ЗАПРЕЩЕНА</srai></template></category>
+
+  <category>
+    <pattern>ОТБЕЛИВАНИЕ</pattern>
+    <template>
+      <think><set name="last_object">BLEACH</set></think>
+      "Отбеливание" означает, что отбеливатель допустим (обычно при соблюдении условий на ярлыке).
+      Важно: хлорные и кислородные отбеливатели — это разные вещи.
+      Хочешь — расскажу подробнее.
+    </template>
+  </category>
+
+  <category><pattern>ОТБЕЛИВАТЬ МОЖНО</pattern><template><srai>ОТБЕЛИВАНИЕ</srai></template></category>
+  <category><pattern>ОТБЕЛИВАНИЕ РАЗРЕШЕНО</pattern><template><srai>ОТБЕЛИВАНИЕ</srai></template></category>
+  <category><pattern>ЧТО ЗНАЧИТ ОТБЕЛИВАНИЕ</pattern><template><srai>ОТБЕЛИВАНИЕ</srai></template></category>
+  <category><pattern>РАССКАЖИ ПРО ОТБЕЛИВАНИЕ *</pattern><template><srai>ОТБЕЛИВАНИЕ</srai></template></category>
+
+  <category>
+    <pattern>ОТБЕЛИВАНИЕ ЗАПРЕЩЕНО</pattern>
+    <template>
+      <think><set name="last_object">NOBLEACH</set></think>
+      "Отбеливание запрещено" означает, что отбеливатели использовать нельзя — ткань может испортиться или потерять цвет.
+      Хочешь — расскажу подробнее.
+    </template>
+  </category>
+
+  <category><pattern>ЗАПРЕЩЕНО ОТБЕЛИВАТЬ</pattern><template><srai>ОТБЕЛИВАНИЕ ЗАПРЕЩЕНО</srai></template></category>
+  <category><pattern>НЕ ОТБЕЛИВАТЬ</pattern><template><srai>ОТБЕЛИВАНИЕ ЗАПРЕЩЕНО</srai></template></category>
+  <category><pattern>ЧТО ЗНАЧИТ ОТБЕЛИВАНИЕ ЗАПРЕЩЕНО</pattern><template><srai>ОТБЕЛИВАНИЕ ЗАПРЕЩЕНО</srai></template></category>
+  <category><pattern>РАССКАЖИ ПРО ОТБЕЛИВАНИЕ ЗАПРЕЩЕНО *</pattern><template><srai>ОТБЕЛИВАНИЕ ЗАПРЕЩЕНО</srai></template></category>
+
+  <category><pattern>ДА</pattern><template><srai>ДОПОЛНИТЕЛЬНО</srai></template></category>
+  <category><pattern>ДА *</pattern><template><srai>ДОПОЛНИТЕЛЬНО</srai></template></category>
+  <category><pattern>ОК</pattern><template><srai>ДОПОЛНИТЕЛЬНО</srai></template></category>
+  <category><pattern>ОК *</pattern><template><srai>ДОПОЛНИТЕЛЬНО</srai></template></category>
+  <category><pattern>OK</pattern><template><srai>ДОПОЛНИТЕЛЬНО</srai></template></category>
+  <category><pattern>КОНЕЧНО</pattern><template><srai>ДОПОЛНИТЕЛЬНО</srai></template></category>
+  <category><pattern>КОНЕЧНО *</pattern><template><srai>ДОПОЛНИТЕЛЬНО</srai></template></category>
+  <category><pattern>РАССКАЖИ</pattern><template><srai>ДОПОЛНИТЕЛЬНО</srai></template></category>
+  <category><pattern>РАССКАЖИ *</pattern><template><srai>ДОПОЛНИТЕЛЬНО</srai></template></category>
+  <category><pattern>ЕЩЕ</pattern><template><srai>ДОПОЛНИТЕЛЬНО</srai></template></category>
+  <category><pattern>ЕЩЕ *</pattern><template><srai>ДОПОЛНИТЕЛЬНО</srai></template></category>
+  <category><pattern>ПОДРОБНЕЕ</pattern><template><srai>ДОПОЛНИТЕЛЬНО</srai></template></category>
+  <category><pattern>ПОДРОБНЕЕ *</pattern><template><srai>ДОПОЛНИТЕЛЬНО</srai></template></category>
+  <category><pattern>РАССКАЖИ ПОДРОБНЕЕ</pattern><template><srai>ДОПОЛНИТЕЛЬНО</srai></template></category>
+  <category><pattern>РАССКАЖИ ПОДРОБНЕЕ *</pattern><template><srai>ДОПОЛНИТЕЛЬНО</srai></template></category>
+
+  <category>
+    <pattern>РАССКАЖИ ЕЩЁ</pattern>
+    <template>
+      <condition name="last_object">
+        <li value="">
+          Мы ещё не выбрали символ. Пришли фото или спроси:
+          "символ стирки/сушки/глажки/отбеливания/химчистки".
+        </li>
+        <li>
+          <srai>ДОПОЛНИТЕЛЬНО</srai>
+        </li>
+      </condition>
+    </template>
+  </category>
+
+  <category>
+    <pattern>ДОПОЛНИТЕЛЬНО</pattern>
+    <template>
+      <condition name="last_object">
+        <li value="NOWASH">
+          Интересный факт: запрет стирки часто ставят на изделия из материалов, которые деформируются или “садятся” в воде.
+          Совет: если стирка запрещена, лучше не рисковать — даже “быстрая ручная” может испортить вещь.
+        </li>
+        <li value="WASH">
+          Интересный факт: символ стирки — один из самых старых и понятных, потому что тазик с водой считывается интуитивно.
+          Совет: если на ярлыке есть линии под тазиком, это намёк на “деликатнее” (меньше механики).
+        </li>
+        <li value="DRY">
+          Интересный факт: неправильная сушка иногда портит вещь сильнее стирки — ткань вытягивается или “садится”.
+          Совет: если сомневаешься, суши в тени и без сильного нагрева.
+        </li>
+        <li value="NODRY">
+          Интересный факт: запрет сушки часто связан с температуря и деформацией — особенно у синтетики и эластичных тканей.
+          Совет: избегай барабанной сушки и сильного отжима, если это может “убить” форму.
+        </li>
+        <li value="BLEACH">
+          Интересный факт: разрешение отбеливания не всегда означает “любой отбеливатель”.
+          Совет: безопаснее начинать с кислородных средств; хлор — самый агрессивный.
+        </li>
+        <li value="NOBLEACH">
+          Интересный факт: запрет отбеливания часто ставят на окрашенные ткани и материалы с нестойкими красителями.
+          Совет: даже “пятновыводитель с отбеливающим эффектом” может считаться отбеливанием — лучше избегать.
+        </li>
+        <li>
+          Мы ещё не выбрали конкретный символ.
+          Отправь фото или напиши: "не стирать", "стирка", "сушка", "сушка запрещена", "отбеливание", "отбеливание запрещено".
+        </li>
+      </condition>
+    </template>
+  </category>
+
+  <category><pattern>О ЧЕМ МЫ ГОВОРИМ</pattern><template><srai>ABOUT</srai></template></category>
+  <category><pattern>О ЧЕМ МЫ С ТОБОЙ ГОВОРИМ</pattern><template><srai>ABOUT</srai></template></category>
+  <category><pattern>О ЧЕМ МЫ РАЗГОВАРИВАЕМ</pattern><template><srai>ABOUT</srai></template></category>
+  <category><pattern>О ЧЕМ МЫ С ТОБОЙ РАЗГОВАРИВАЕМ</pattern><template><srai>ABOUT</srai></template></category>
+  <category><pattern>* О * ЧЕМ * ГОВОР *</pattern><template><srai>ABOUT</srai></template></category>
+
+  <category>
+    <pattern>ABOUT</pattern>
+    <template>
+      <condition name="last_object">
+        <li value="NOWASH">Сейчас мы говорим о символе "Не стирать".</li>
+        <li value="WASH">Сейчас мы говорим о символе "Стирка".</li>
+        <li value="DRY">Сейчас мы говорим о символе "Сушка".</li>
+        <li value="NODRY">Сейчас мы говорим о символе "Сушка запрещена".</li>
+        <li value="BLEACH">Сейчас мы говорим о символе "Отбеливание".</li>
+        <li value="NOBLEACH">Сейчас мы говорим о символе "Отбеливание запрещено".</li>
+        <li>Пока ни о чём конкретном. Пришли фото символа или спроси "какие символы".</li>
+      </condition>
+    </template>
+  </category>
+
+
+  <category><pattern>СПАСИБО *</pattern><template><srai>СПС</srai></template></category>
+  <category><pattern>СПАСИБО</pattern><template><srai>СПС</srai></template></category>
+  <category><pattern>БЛАГОДАРЮ *</pattern><template><srai>СПС</srai></template></category>
+  <category><pattern>БЛАГОДАРЮ</pattern><template><srai>СПС</srai></template></category>
+	  
+  <category>
+    <pattern>СПС</pattern>
+    <template>
+      <condition name="user-name">
+        <li>Пожалуйста, <get name="user-name"/>!</li>
+        <li value="">Пожалуйста!</li>
+      </condition>
+    </template>
+  </category>
+
+  <category>
+    <pattern>ПОКА *</pattern>
+    <template>
+      <condition name="user-name">
+        <li>Пока, <get name="user-name"/>! Хорошего дня!</li>
+        <li value="">Пока! Хорошего дня</li>
+      </condition>
+    </template>
+  </category>
+
+  <category><pattern>ИЗВИНИ *</pattern><template>Ничего страшного! Чем могу помочь?</template></category>
+  <category><pattern>ИЗВИНИ</pattern><template>Ничего страшного! Чем могу помочь?</template></category>
+  <category><pattern>ПРОСТИ *</pattern><template>Всё хорошо! Чем могу помочь?</template></category>
+  <category><pattern>ПРОСТИ</pattern><template>Всё хорошо! Чем могу помочь?</template></category>
+
+  <category>
+    <pattern>FALLBACK</pattern>
+    <template>
+      <condition name="user-name">
+		<li>
+          <get name="user-name"/>, я пока не уверена, как на это ответить... Напиши "помощь" или "какие символы", или просто отправь фото символа — я распознаю.
+        </li>
+        <li value="">
+          Я пока не уверена, как на это ответить... Напиши "помощь" или "какие символы", или просто отправь фото символа — я распознаю.
+        </li>
+      </condition>
+    </template>
+  </category>
+
+</aiml>

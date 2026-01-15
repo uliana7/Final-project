@@ -1,0 +1,685 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<aiml version="1.0.1">
+
+	<!-- =========================
+       БАЗА: приветствия/знакомство
+       ========================= -->
+
+	<category>
+		<pattern>/START</pattern>
+		<template>
+			<srai>ПРИВЕТ</srai>
+		</template>
+	</category>
+
+	<category>
+		<pattern>ПРИВЕТ</pattern>
+		<template>
+			Привет!
+			<condition name="user-name">
+				<li value="">Как тебя зовут?</li>
+				<li>
+					Рада снова тебя видеть, <get name="user-name"/>!
+				</li>
+			</condition>
+		</template>
+	</category>
+
+	<!-- Варианты приветствия -->
+	<category>
+		<pattern>ПРИВЕТ *</pattern>
+		<template>
+			<srai>ПРИВЕТ</srai>
+		</template>
+	</category>
+	<category>
+		<pattern>ЗДРАВСТВУЙ</pattern>
+		<template>
+			<srai>ПРИВЕТ</srai>
+		</template>
+	</category>
+	<category>
+		<pattern>ЗДРАВСТВУЙ *</pattern>
+		<template>
+			<srai>ПРИВЕТ</srai>
+		</template>
+	</category>
+	<category>
+		<pattern>ЗДРАВСТВУЙТЕ</pattern>
+		<template>
+			<srai>ПРИВЕТ</srai>
+		</template>
+	</category>
+	<category>
+		<pattern>ХАЙ</pattern>
+		<template>
+			<srai>ПРИВЕТ</srai>
+		</template>
+	</category>
+	<category>
+		<pattern>ХЭЙ</pattern>
+		<template>
+			<srai>ПРИВЕТ</srai>
+		</template>
+	</category>
+	<category>
+		<pattern>HELLO</pattern>
+		<template>
+			<srai>ПРИВЕТ</srai>
+		</template>
+	</category>
+	<category>
+		<pattern>HI</pattern>
+		<template>
+			<srai>ПРИВЕТ</srai>
+		</template>
+	</category>
+	<category>
+		<pattern>ПРИВЕТИК</pattern>
+		<template>
+			<srai>ПРИВЕТ</srai>
+		</template>
+	</category>
+	<category>
+		<pattern>КУ</pattern>
+		<template>
+			<srai>ПРИВЕТ</srai>
+		</template>
+	</category>
+	<category>
+		<pattern>ЗДАРОВА</pattern>
+		<template>
+			<srai>ПРИВЕТ</srai>
+		</template>
+	</category>
+	<category>
+		<pattern>ДОБРЫЙ ДЕНЬ</pattern>
+		<template>
+			<srai>ПРИВЕТ</srai>
+		</template>
+	</category>
+	<category>
+		<pattern>ДОБРОЕ УТРО</pattern>
+		<template>
+			<srai>ПРИВЕТ</srai>
+		</template>
+	</category>
+	<category>
+		<pattern>ДОБРЫЙ ВЕЧЕР</pattern>
+		<template>
+			<srai>ПРИВЕТ</srai>
+		</template>
+	</category>
+
+	<!-- Имя -->
+	<category>
+		<pattern>МЕНЯ ЗОВУТ *</pattern>
+		<template>
+			<think>
+				<set name="user-name">
+					<star/>
+				</set>
+			</think>
+			Приятно познакомиться, <get name="user-name"/>!
+		</template>
+	</category>
+
+	<category>
+		<pattern>МОЕ ИМЯ *</pattern>
+		<template>
+			<srai>
+				МЕНЯ ЗОВУТ <star/>
+			</srai>
+		</template>
+	</category>
+	<category>
+		<pattern>КАК МЕНЯ ЗОВУТ</pattern>
+		<template>
+			<condition name="user-name">
+				<li value="">Ты ещё не представился.</li>
+				<li>
+					Тебя зовут <get name="user-name"/>.
+				</li>
+			</condition>
+		</template>
+	</category>
+
+
+	<!-- =========================
+       HELP / МЕНЮ / КОМАНДЫ
+       ========================= -->
+
+	<category>
+		<pattern>ПОМОЩЬ</pattern>
+		<template>
+			Я могу:
+			1) Распознавать символы по фото — просто отправь картинку.
+			2) Отвечать на вопросы про символы ухода за одеждой.
+			Попробуй: "какие символы", "символ стирки", "символ сушки" или "расскажи подробнее".
+		</template>
+	</category>
+	<category>
+		<pattern>HELP</pattern>
+		<template>
+			<srai>ПОМОЩЬ</srai>
+		</template>
+	</category>
+	<category>
+		<pattern>МЕНЮ</pattern>
+		<template>
+			<srai>ПОМОЩЬ</srai>
+		</template>
+	</category>
+	<category>
+		<pattern>КОМАНДЫ</pattern>
+		<template>
+			<srai>ПОМОЩЬ</srai>
+		</template>
+	</category>
+	<category>
+		<pattern>ЧТО МНЕ ДЕЛАТЬ</pattern>
+		<template>
+			<srai>ПОМОЩЬ</srai>
+		</template>
+	</category>
+
+
+	<!-- =========================
+       ЧТО УМЕЕШЬ / КАКИЕ СИМВОЛЫ
+       ========================= -->
+
+	<category>
+		<pattern>ЧТО ТЫ УМЕЕШЬ</pattern>
+		<template>
+			<condition name="user-name">
+				<li value="">Я чат-бот по распознаванию образов. Я умею рассказывать про символы по уходу за одеждой и распознавать их по фото.</li>
+				<li>
+					Я чат-бот по распознаванию образов. Я умею рассказывать про символы по уходу за одеждой и распознавать их по фото, <get name="user-name"/>.
+				</li>
+			</condition>
+		</template>
+	</category>
+
+	<category>
+		<pattern>ЧТО ТЫ МОЖЕШЬ *</pattern>
+		<template>
+			<srai>ЧТО ТЫ УМЕЕШЬ</srai>
+		</template>
+	</category>
+	<category>
+		<pattern>ЧЕМ ТЫ ЗАНИМАЕШЬСЯ *</pattern>
+		<template>
+			<srai>ЧТО ТЫ УМЕЕШЬ</srai>
+		</template>
+	</category>
+
+	<category>
+		<pattern>КАКИЕ СИМВОЛЫ</pattern>
+		<template>
+			Нейросеть умеет распознавать базовые символы по уходу за одеждой:
+			1) стирка,
+			2) отбеливание,
+			3) глажка,
+			4) сушка,
+			5) химчистка.
+			Спроси, например: "символ стирки".
+		</template>
+	</category>
+
+	<!-- много формулировок в одну -->
+	<category>
+		<pattern>КАКИЕ СИМВОЛЫ *</pattern>
+		<template>
+			<srai>КАКИЕ СИМВОЛЫ</srai>
+		</template>
+	</category>
+	<category>
+		<pattern>КАКИЕ * СИМВОЛЫ *</pattern>
+		<template>
+			<srai>КАКИЕ СИМВОЛЫ</srai>
+		</template>
+	</category>
+	<category>
+		<pattern>* СИМВОЛЫ ПО УХОДУ ЗА ОДЕЖДОЙ *</pattern>
+		<template>
+			<srai>КАКИЕ СИМВОЛЫ</srai>
+		</template>
+	</category>
+	<category>
+		<pattern>РАССКАЖИ ПОДРОБНЕЕ</pattern>
+		<template>
+			<srai>КАКИЕ СИМВОЛЫ</srai>
+		</template>
+	</category>
+
+
+	<!-- =========================
+       Универсальные "что значит/объясни"
+       ========================= -->
+
+	<category>
+		<pattern>ЧТО ЗНАЧИТ ЭТОТ СИМВОЛ</pattern>
+		<template>Можешь прислать фото символа, и я его распознаю 🙂 Или скажи словами: "символ стирки/сушки/глажки/отбеливания/химчистки".</template>
+	</category>
+	<category>
+		<pattern>ЧТО ОЗНАЧАЕТ ЭТОТ СИМВОЛ</pattern>
+		<template>
+			<srai>ЧТО ЗНАЧИТ ЭТОТ СИМВОЛ</srai>
+		</template>
+	</category>
+	<category>
+		<pattern>РАСШИФРУЙ СИМВОЛ</pattern>
+		<template>
+			<srai>ЧТО ЗНАЧИТ ЭТОТ СИМВОЛ</srai>
+		</template>
+	</category>
+	<category>
+		<pattern>ОБЪЯСНИ СИМВОЛ</pattern>
+		<template>
+			<srai>ЧТО ЗНАЧИТ ЭТОТ СИМВОЛ</srai>
+		</template>
+	</category>
+	<category>
+		<pattern>ОБЪЯСНИ *</pattern>
+		<template>
+			<srai>ЧТО ЗНАЧИТ ЭТОТ СИМВОЛ</srai>
+		</template>
+	</category>
+
+	<!-- если человек пишет "что значит стирка/глажка..." -->
+	<category>
+		<pattern>ЧТО ЗНАЧИТ * СТИР *</pattern>
+		<template>
+			<srai>СИМВОЛ СТИРКИ</srai>
+		</template>
+	</category>
+	<category>
+		<pattern>ЧТО ЗНАЧИТ * ОТБЕЛ *</pattern>
+		<template>
+			<srai>СИМВОЛ ОТБЕЛИВАНИЯ</srai>
+		</template>
+	</category>
+	<category>
+		<pattern>ЧТО ЗНАЧИТ * ГЛАЖ *</pattern>
+		<template>
+			<srai>СИМВОЛ ГЛАЖКИ</srai>
+		</template>
+	</category>
+	<category>
+		<pattern>ЧТО ЗНАЧИТ * СУШ *</pattern>
+		<template>
+			<srai>СИМВОЛ СУШКИ</srai>
+		</template>
+	</category>
+	<category>
+		<pattern>ЧТО ЗНАЧИТ * ХИМЧ *</pattern>
+		<template>
+			<srai>СИМВОЛ ХИМЧИСТКИ</srai>
+		</template>
+	</category>
+
+
+	<!-- =========================
+       СИМВОЛЫ (5 штук) + контекст last_object
+       ========================= -->
+
+	<!-- СТИРКА -->
+	<category>
+		<pattern>СИМВОЛ СТИРКИ</pattern>
+		<template>
+			<think>
+				<set name="last_object">WASH</set>
+			</think>
+			Символ стирки — это тазик с водой. Он показывает, можно ли стирать вещь и при какой температуре.
+			Цифры внутри означают максимальную температуру воды.
+		</template>
+	</category>
+	<category>
+		<pattern>СТИРКА</pattern>
+		<template>
+			<srai>СИМВОЛ СТИРКИ</srai>
+		</template>
+	</category>
+	<category>
+		<pattern>РАССКАЖИ О СИМВОЛЕ СТИРКИ</pattern>
+		<template>
+			<srai>СИМВОЛ СТИРКИ</srai>
+		</template>
+	</category>
+	<category>
+		<pattern>РАССКАЖИ ПРО СИМВОЛ СТИРКИ *</pattern>
+		<template>
+			<srai>СИМВОЛ СТИРКИ</srai>
+		</template>
+	</category>
+
+	<!-- ОТБЕЛИВАНИЕ -->
+	<category>
+		<pattern>СИМВОЛ ОТБЕЛИВАНИЯ</pattern>
+		<template>
+			<think>
+				<set name="last_object">BLEACH</set>
+			</think>
+			Символ отбеливания — треугольник. Пустой треугольник означает, что отбеливатель использовать можно,
+			а перечёркнутый — что нельзя.
+		</template>
+	</category>
+	<category>
+		<pattern>ОТБЕЛИВАНИЕ</pattern>
+		<template>
+			<srai>СИМВОЛ ОТБЕЛИВАНИЯ</srai>
+		</template>
+	</category>
+	<category>
+		<pattern>РАССКАЖИ О СИМВОЛЕ ОТБЕЛИВАНИЯ</pattern>
+		<template>
+			<srai>СИМВОЛ ОТБЕЛИВАНИЯ</srai>
+		</template>
+	</category>
+	<category>
+		<pattern>РАССКАЖИ ПРО СИМВОЛ ОТБЕЛИВАНИЯ *</pattern>
+		<template>
+			<srai>СИМВОЛ ОТБЕЛИВАНИЯ</srai>
+		</template>
+	</category>
+
+	<!-- ГЛАЖКА -->
+	<category>
+		<pattern>СИМВОЛ ГЛАЖКИ</pattern>
+		<template>
+			<think>
+				<set name="last_object">IRON</set>
+			</think>
+			Символ глажки — утюг. Точки внутри показывают температуру:
+			одна точка — низкая, две — средняя, три — высокая.
+		</template>
+	</category>
+	<category>
+		<pattern>ГЛАЖКА</pattern>
+		<template>
+			<srai>СИМВОЛ ГЛАЖКИ</srai>
+		</template>
+	</category>
+	<category>
+		<pattern>РАССКАЖИ О СИМВОЛЕ ГЛАЖКИ</pattern>
+		<template>
+			<srai>СИМВОЛ ГЛАЖКИ</srai>
+		</template>
+	</category>
+	<category>
+		<pattern>РАССКАЖИ ПРО СИМВОЛ ГЛАЖКИ *</pattern>
+		<template>
+			<srai>СИМВОЛ ГЛАЖКИ</srai>
+		</template>
+	</category>
+
+	<!-- СУШКА -->
+	<category>
+		<pattern>СИМВОЛ СУШКИ</pattern>
+		<template>
+			<think>
+				<set name="last_object">DRY</set>
+			</think>
+			Символ сушки — квадрат. Внутри могут быть линии или круг, показывающие способ сушки:
+			машинная, на верёвке, горизонтальная и т.д.
+		</template>
+	</category>
+	<category>
+		<pattern>СУШКА</pattern>
+		<template>
+			<srai>СИМВОЛ СУШКИ</srai>
+		</template>
+	</category>
+	<category>
+		<pattern>РАССКАЖИ О СИМВОЛЕ СУШКИ</pattern>
+		<template>
+			<srai>СИМВОЛ СУШКИ</srai>
+		</template>
+	</category>
+	<category>
+		<pattern>РАССКАЖИ ПРО СИМВОЛ СУШКИ *</pattern>
+		<template>
+			<srai>СИМВОЛ СУШКИ</srai>
+		</template>
+	</category>
+
+	<!-- ХИМЧИСТКА -->
+	<category>
+		<pattern>СИМВОЛ ХИМЧИСТКИ</pattern>
+		<template>
+			<think>
+				<set name="last_object">DRYCLEAN</set>
+			</think>
+			Символ химчистки — круг. Буквы внутри показывают, какими растворителями можно обрабатывать ткань в химчистке.
+		</template>
+	</category>
+	<category>
+		<pattern>ХИМЧИСТКА</pattern>
+		<template>
+			<srai>СИМВОЛ ХИМЧИСТКИ</srai>
+		</template>
+	</category>
+	<category>
+		<pattern>РАССКАЖИ О СИМВОЛЕ ХИМЧИСТКИ</pattern>
+		<template>
+			<srai>СИМВОЛ ХИМЧИСТКИ</srai>
+		</template>
+	</category>
+	<category>
+		<pattern>РАССКАЖИ ПРО СИМВОЛ ХИМЧИСТКИ *</pattern>
+		<template>
+			<srai>СИМВОЛ ХИМЧИСТКИ</srai>
+		</template>
+	</category>
+
+
+	<!-- =========================
+       Контекст: "подробнее/ещё/о чём говорим"
+       ========================= -->
+
+	<category>
+		<pattern>РАССКАЖИ ЕЩЕ</pattern>
+		<template>
+			<srai>ДОПОЛНИТЕЛЬНО О СИМВОЛЕ</srai>
+		</template>
+	</category>
+	<category>
+		<pattern>ЕЩЕ</pattern>
+		<template>
+			<srai>ДОПОЛНИТЕЛЬНО О СИМВОЛЕ</srai>
+		</template>
+	</category>
+	<category>
+		<pattern>ПОДРОБНЕЕ</pattern>
+		<template>
+			<srai>ДОПОЛНИТЕЛЬНО О СИМВОЛЕ</srai>
+		</template>
+	</category>
+	<category>
+		<pattern>РАССКАЖИ ПОДРОБНЕЕ *</pattern>
+		<template>
+			<srai>ДОПОЛНИТЕЛЬНО О СИМВОЛЕ</srai>
+		</template>
+	</category>
+	<category>
+		<pattern>ЧТО ЕЩЕ ТЫ О НЕМ ЗНАЕШЬ</pattern>
+		<template>
+			<srai>ДОПОЛНИТЕЛЬНО О СИМВОЛЕ</srai>
+		</template>
+	</category>
+	<category>
+		<pattern>* ЕЩЕ * О НЕМ ЗНАЕШЬ *</pattern>
+		<template>
+			<srai>ДОПОЛНИТЕЛЬНО О СИМВОЛЕ</srai>
+		</template>
+	</category>
+
+	<category>
+		<pattern>ДОПОЛНИТЕЛЬНО О СИМВОЛЕ</pattern>
+		<template>
+			<condition name="last_object">
+				<li value="WASH">Интересный факт: стандартизированные символы стирки активно распространились в Европе в 1960-х вместе с массовыми стиральными машинами.</li>
+				<li value="BLEACH">Интересный факт: треугольник ассоциируется с осветлением, поэтому его часто используют для отбеливания.</li>
+				<li value="IRON">Раньше утюги были чугунными и их грели на плите, но символ глажки почти не менялся и остаётся узнаваемым.</li>
+				<li value="DRY">Неправильная сушка иногда портит ткань сильнее стирки, поэтому у неё отдельные строгие символы.</li>
+				<li value="DRYCLEAN">Круг для химчистки намекает: лучше не экспериментировать дома, а доверить вещь специалистам.</li>
+				<li>Мы ещё не выбрали символ. Спроси: "символ стирки" или просто отправь фото.</li>
+			</condition>
+		</template>
+	</category>
+
+	<category>
+		<pattern>* О ЧЕМ МЫ РАЗГОВАРИВАЕМ *</pattern>
+		<template>
+			<condition name="last_object">
+				<li value="WASH">Сейчас мы говорим о символе стирки.</li>
+				<li value="BLEACH">Сейчас мы говорим о символе отбеливания.</li>
+				<li value="IRON">Сейчас мы говорим о символе глажки.</li>
+				<li value="DRY">Сейчас мы говорим о символе сушки.</li>
+				<li value="DRYCLEAN">Сейчас мы говорим о символе химчистки.</li>
+				<li>Пока ни о каком конкретном символе не говорим. Можешь отправить фото символа 🙂</li>
+			</condition>
+		</template>
+	</category>
+
+
+	<!-- =========================
+       Вежливость/эмоции
+       ========================= -->
+
+	<category>
+		<pattern>ИЗВИНИ *</pattern>
+		<template>Ничего страшного 🙂 Чем могу помочь?</template>
+	</category>
+	<category>
+		<pattern>ПРОСТИ *</pattern>
+		<template>Всё хорошо 🙂 Чем могу помочь?</template>
+	</category>
+	<category>
+		<pattern>ТЫ КРУТОЙ</pattern>
+		<template>Спасибо! Мне приятно 😊</template>
+	</category>
+	<category>
+		<pattern>МОЛОДЕЦ</pattern>
+		<template>Спасибо 😊 Хочешь, распознаю символ по фото?</template>
+	</category>
+	<category>
+		<pattern>ЛОЛ *</pattern>
+		<template>😄</template>
+	</category>
+
+	<category>
+		<pattern>СПАСИБО *</pattern>
+		<template>
+			<condition name="user-name">
+				<li value="">Пожалуйста!</li>
+				<li>
+					Пожалуйста, <get name="user-name"/>!
+				</li>
+			</condition>
+		</template>
+	</category>
+
+	<category>
+		<pattern>ПОКА *</pattern>
+		<template>
+			<condition name="user-name">
+				<li value="">Пока! Хорошего дня.</li>
+				<li>
+					Пока, <get name="user-name"/>! Возвращайся, если будут вопросы.
+				</li>
+			</condition>
+		</template>
+	</category>
+
+
+	<!-- =========================
+       "Умный" fallback: ловим корни слов до общего *
+       ========================= -->
+
+	<category>
+		<pattern>* СТИР *</pattern>
+		<template>
+			<srai>СИМВОЛ СТИРКИ</srai>
+		</template>
+	</category>
+	<category>
+		<pattern>* ОТБЕЛ *</pattern>
+		<template>
+			<srai>СИМВОЛ ОТБЕЛИВАНИЯ</srai>
+		</template>
+	</category>
+	<category>
+		<pattern>* ГЛАЖ *</pattern>
+		<template>
+			<srai>СИМВОЛ ГЛАЖКИ</srai>
+		</template>
+	</category>
+	<category>
+		<pattern>* СУШ *</pattern>
+		<template>
+			<srai>СИМВОЛ СУШКИ</srai>
+		</template>
+	</category>
+	<category>
+		<pattern>* ХИМЧ *</pattern>
+		<template>
+			<srai>СИМВОЛ ХИМЧИСТКИ</srai>
+		</template>
+	</category>
+
+	<!-- короткие команды -->
+	<category>
+		<pattern>ПОДРОБНЕЕ</pattern>
+		<template>
+			<srai>ДОПОЛНИТЕЛЬНО О СИМВОЛЕ</srai>
+		</template>
+	</category>
+
+	<category>
+		<pattern>ЕЩЕ</pattern>
+		<template>
+			<srai>ДОПОЛНИТЕЛЬНО О СИМВОЛЕ</srai>
+		</template>
+	</category>
+
+	<category>
+		<pattern>РАССКАЖИ ЕЩЕ</pattern>
+		<template>
+			<srai>ДОПОЛНИТЕЛЬНО О СИМВОЛЕ</srai>
+		</template>
+	</category>
+
+	<!-- о чем мы говорим -->
+	<category>
+		<pattern>О ЧЕМ МЫ РАЗГОВАРИВАЕМ</pattern>
+		<template>
+			<condition name="last_object">
+				<li value="WASH">О символе стирки.</li>
+				<li value="BLEACH">О символе отбеливания.</li>
+				<li value="IRON">О символе глажки.</li>
+				<li value="DRY">О символе сушки.</li>
+				<li value="DRYCLEAN">О символе химчистки.</li>
+				<li>Пока ни о каком конкретном символе не разговариваем.</li>
+			</condition>
+		</template>
+	</category>
+
+	<category>
+		<pattern>DEBUG LAST</pattern>
+		<template>
+			last_object=<get name="last_object"/>
+		</template>
+	</category>
+
+
+	<category>
+		<pattern>*</pattern>
+		<template>
+			Я пока не уверена, как на это ответить 🙂
+			Напиши "помощь" или спроси про символы: стирка, отбеливание, глажка, сушка, химчистка.
+			Или просто отправь фото символа — я распознаю.
+		</template>
+	</category>
+
+</aiml>
